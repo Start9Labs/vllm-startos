@@ -1,69 +1,46 @@
 import { VersionInfo } from '@start9labs/start-sdk'
-import { credentialsJson } from '../fileModels/credentials.json'
-import { storeJson } from '../fileModels/store.json'
-import { isGpuMemoryUtilizationFlag } from '../utils'
-
-// vLLM 0.33.0 defaults to 0.92 without an explicit memory limit.
-const previousDefault = ['--gpu-memory-utilization', '0.92']
 
 export const current = VersionInfo.of({
-  version: '0.34.0:0',
+  version: '0.35.0:0',
   releaseNotes: {
-    en_US: `Updates vLLM to **0.34.0**.
+    en_US: `Updates vLLM to **0.35.0**.
 
-- vLLM now sizes its memory use from what is actually free after startup and by default claims all of the GPU's memory. Your saved model keeps its configured memory limit; selections without one keep the previous 92% default. To use the new default, run Set Model → Custom and remove --gpu-memory-utilization. Keep it on a DGX Spark or other unified-memory system, where the GPU shares memory with StartOS.
-- Custom configurations: the default --block-size is now 64 (was 16); pass --block-size 16 to keep the old behavior. Remove VLLM_USE_V2_MODEL_RUNNER if you set it to anything but 1. fp_quant checkpoints no longer load, and VLLM_MARLIN_INPUT_DTYPE is replaced by --quantization humming.
+- New models: Kimi K3.1 Pro, Tencent HY4 and HY4 Flash, Thinking Machines Inkling 2, NVIDIA Nemotron Shortcut, MiniCPM5, IBM Granite Docling and more.
+- Security fixes, including one that could expose one request's data to another during very large batches, and tighter limits on images, video and archives sent in requests.
+- Custom configurations: Mamba1 models (including Jamba and Falcon Mamba), DBRX, TeleChat2/3, TeleFLM and OpenPangu-VL no longer load. Remove --mamba-cache-mode, --log-config-file and --disable-cascade-attn, and the lm-format-enforcer structured-output backend. LoRA adapters for the embedding and output layers now need --lora-enable-vocab-modules.
 
-Full upstream changes: https://github.com/vllm-project/vllm/compare/v0.33.0...v0.34.0`,
-    es_ES: `Actualiza vLLM a **0.34.0**.
+Full upstream changes: https://github.com/vllm-project/vllm/releases/tag/v0.35.0`,
+    es_ES: `Actualiza vLLM a **0.35.0**.
 
-- vLLM ahora calcula su uso de memoria a partir de lo que realmente queda libre tras el arranque y, por defecto, ocupa toda la memoria de la GPU. Su modelo guardado conserva el límite de memoria configurado; las selecciones sin límite conservan el valor por defecto anterior del 92 %. Para usar el nuevo valor por defecto, ejecute Set Model → Custom y quite --gpu-memory-utilization. Manténgalo en una DGX Spark u otro sistema de memoria unificada, donde la GPU comparte memoria con StartOS.
-- Configuraciones personalizadas: el --block-size por defecto ahora es 64 (antes 16); pase --block-size 16 para mantener el comportamiento anterior. Elimine VLLM_USE_V2_MODEL_RUNNER si lo tiene con un valor distinto de 1. Los checkpoints fp_quant ya no cargan, y VLLM_MARLIN_INPUT_DTYPE se sustituye por --quantization humming.
+- Nuevos modelos: Kimi K3.1 Pro, Tencent HY4 y HY4 Flash, Thinking Machines Inkling 2, NVIDIA Nemotron Shortcut, MiniCPM5, IBM Granite Docling y más.
+- Correcciones de seguridad, entre ellas una que podía exponer los datos de una petición a otra en lotes muy grandes, y límites más estrictos para las imágenes, vídeos y archivos enviados en las peticiones.
+- Configuraciones personalizadas: los modelos Mamba1 (incluidos Jamba y Falcon Mamba), DBRX, TeleChat2/3, TeleFLM y OpenPangu-VL ya no cargan. Elimine --mamba-cache-mode, --log-config-file y --disable-cascade-attn, y el backend de salida estructurada lm-format-enforcer. Los adaptadores LoRA para las capas de embedding y de salida ahora requieren --lora-enable-vocab-modules.
 
-Cambios completos: https://github.com/vllm-project/vllm/compare/v0.33.0...v0.34.0`,
-    de_DE: `Aktualisiert vLLM auf **0.34.0**.
+Cambios completos: https://github.com/vllm-project/vllm/releases/tag/v0.35.0`,
+    de_DE: `Aktualisiert vLLM auf **0.35.0**.
 
-- vLLM bemisst seinen Speicherverbrauch jetzt nach dem, was nach dem Start tatsächlich frei ist, und belegt standardmäßig den gesamten GPU-Speicher. Dein gespeichertes Modell behält seine konfigurierte Speichergrenze; Auswahlen ohne Grenze behalten den bisherigen Standardwert von 92 %. Um den neuen Standard zu nutzen, führe Set Model → Custom aus und entferne --gpu-memory-utilization. Behalte es auf einem DGX Spark oder einem anderen System mit Unified Memory, auf dem sich die GPU den Speicher mit StartOS teilt.
-- Benutzerdefinierte Konfigurationen: Die Standard-Blockgröße (--block-size) ist jetzt 64 (bisher 16); übergib --block-size 16, um das alte Verhalten beizubehalten. Entferne VLLM_USE_V2_MODEL_RUNNER, falls du es auf einen anderen Wert als 1 gesetzt hast. fp_quant-Checkpoints laden nicht mehr, und VLLM_MARLIN_INPUT_DTYPE wird durch --quantization humming ersetzt.
+- Neue Modelle: Kimi K3.1 Pro, Tencent HY4 und HY4 Flash, Thinking Machines Inkling 2, NVIDIA Nemotron Shortcut, MiniCPM5, IBM Granite Docling und weitere.
+- Sicherheitskorrekturen, darunter eine, durch die bei sehr großen Batches Daten einer Anfrage an eine andere gelangen konnten, sowie strengere Grenzen für Bilder, Videos und Archive in Anfragen.
+- Benutzerdefinierte Konfigurationen: Mamba1-Modelle (darunter Jamba und Falcon Mamba), DBRX, TeleChat2/3, TeleFLM und OpenPangu-VL laden nicht mehr. Entferne --mamba-cache-mode, --log-config-file und --disable-cascade-attn sowie das Structured-Output-Backend lm-format-enforcer. LoRA-Adapter für die Embedding- und Ausgabeschicht benötigen jetzt --lora-enable-vocab-modules.
 
-Alle Upstream-Änderungen: https://github.com/vllm-project/vllm/compare/v0.33.0...v0.34.0`,
-    pl_PL: `Aktualizuje vLLM do **0.34.0**.
+Alle Upstream-Änderungen: https://github.com/vllm-project/vllm/releases/tag/v0.35.0`,
+    pl_PL: `Aktualizuje vLLM do **0.35.0**.
 
-- vLLM ustala teraz zużycie pamięci na podstawie tego, co faktycznie pozostaje wolne po uruchomieniu, i domyślnie zajmuje całą pamięć GPU. Zapisany model zachowuje skonfigurowany limit pamięci; wybory bez limitu zachowują poprzednią wartość domyślną 92%. Aby użyć nowej wartości domyślnej, uruchom Set Model → Custom i usuń --gpu-memory-utilization. Zachowaj go na DGX Spark lub innym systemie z pamięcią współdzieloną, w którym GPU dzieli pamięć ze StartOS.
-- Własne konfiguracje: domyślny --block-size to teraz 64 (wcześniej 16); podaj --block-size 16, aby zachować dotychczasowe zachowanie. Usuń VLLM_USE_V2_MODEL_RUNNER, jeśli ustawiono go na wartość inną niż 1. Checkpointy fp_quant nie są już ładowane, a VLLM_MARLIN_INPUT_DTYPE zastępuje --quantization humming.
+- Nowe modele: Kimi K3.1 Pro, Tencent HY4 i HY4 Flash, Thinking Machines Inkling 2, NVIDIA Nemotron Shortcut, MiniCPM5, IBM Granite Docling i inne.
+- Poprawki bezpieczeństwa, w tym jedna dotycząca błędu, przez który przy bardzo dużych partiach dane jednego żądania mogły trafić do innego, oraz ostrzejsze limity dla obrazów, wideo i archiwów przesyłanych w żądaniach.
+- Własne konfiguracje: modele Mamba1 (w tym Jamba i Falcon Mamba), DBRX, TeleChat2/3, TeleFLM i OpenPangu-VL nie są już ładowane. Usuń --mamba-cache-mode, --log-config-file i --disable-cascade-attn oraz backend ustrukturyzowanego wyjścia lm-format-enforcer. Adaptery LoRA dla warstwy embedding i warstwy wyjściowej wymagają teraz --lora-enable-vocab-modules.
 
-Pełna lista zmian upstream: https://github.com/vllm-project/vllm/compare/v0.33.0...v0.34.0`,
-    fr_FR: `Met à jour vLLM vers **0.34.0**.
+Pełna lista zmian upstream: https://github.com/vllm-project/vllm/releases/tag/v0.35.0`,
+    fr_FR: `Met à jour vLLM vers **0.35.0**.
 
-- vLLM dimensionne désormais sa consommation de mémoire d'après ce qui est réellement libre après le démarrage et occupe par défaut toute la mémoire du GPU. Votre modèle enregistré conserve sa limite de mémoire configurée ; les sélections sans limite conservent l'ancienne valeur par défaut de 92 %. Pour adopter la nouvelle valeur par défaut, lancez Set Model → Custom et retirez --gpu-memory-utilization. Conservez-le sur un DGX Spark ou tout autre système à mémoire unifiée, où le GPU partage la mémoire avec StartOS.
-- Configurations personnalisées : le --block-size par défaut est désormais 64 (au lieu de 16) ; passez --block-size 16 pour conserver l'ancien comportement. Supprimez VLLM_USE_V2_MODEL_RUNNER s'il vaut autre chose que 1. Les checkpoints fp_quant ne se chargent plus, et VLLM_MARLIN_INPUT_DTYPE est remplacé par --quantization humming.
+- Nouveaux modèles : Kimi K3.1 Pro, Tencent HY4 et HY4 Flash, Thinking Machines Inkling 2, NVIDIA Nemotron Shortcut, MiniCPM5, IBM Granite Docling et d'autres.
+- Correctifs de sécurité, dont un pour une faille qui pouvait exposer les données d'une requête à une autre lors de très grands lots, et des limites plus strictes sur les images, vidéos et archives envoyées dans les requêtes.
+- Configurations personnalisées : les modèles Mamba1 (dont Jamba et Falcon Mamba), DBRX, TeleChat2/3, TeleFLM et OpenPangu-VL ne se chargent plus. Retirez --mamba-cache-mode, --log-config-file et --disable-cascade-attn, ainsi que le backend de sortie structurée lm-format-enforcer. Les adaptateurs LoRA des couches d'embedding et de sortie nécessitent désormais --lora-enable-vocab-modules.
 
-Toutes les modifications en amont : https://github.com/vllm-project/vllm/compare/v0.33.0...v0.34.0`,
+Toutes les modifications en amont : https://github.com/vllm-project/vllm/releases/tag/v0.35.0`,
   },
   migrations: {
-    // Preserves saved memory limits under either vLLM option alias.
-    up: async ({ effects }) => {
-      const model = await credentialsJson.read((c) => c.model).once()
-      if (!model) return
-      await storeJson.update(effects, (store) => {
-        const serveArgs = store?.serveArgs ?? []
-        if (serveArgs.some(isGpuMemoryUtilizationFlag)) return null
-        const selection = store?.modelSelection
-        return {
-          ...store,
-          serveArgs: [...serveArgs, ...previousDefault],
-          modelSelection:
-            selection?.selection === 'custom'
-              ? {
-                  ...selection,
-                  customArgs: [selection.customArgs, ...previousDefault]
-                    .filter(Boolean)
-                    .join(' '),
-                }
-              : selection,
-        }
-      })
-    },
+    up: async () => {},
     down: async () => {},
   },
 })
