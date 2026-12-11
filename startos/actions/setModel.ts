@@ -170,9 +170,13 @@ export const setModel = sdk.Action.withInput(
   // optionally pre-fill the input form
   async () => {
     const saved = (await storeJson.read().once()) ?? {}
+    const env = (saved.serveEnv ?? []).map(({ name, value }) => ({
+      name,
+      value: value === '' ? null : value,
+    }))
     const selection = saved.modelSelection
     if (!selection || !(selection.selection in allVariants)) {
-      return { env: saved.serveEnv ?? [] }
+      return { env }
     }
     if (selection.selection === 'custom') {
       return {
@@ -180,7 +184,7 @@ export const setModel = sdk.Action.withInput(
           selection: 'custom' as const,
           value: { args: selection.customArgs ?? '' },
         },
-        env: saved.serveEnv ?? [],
+        env,
       }
     }
     // The SDK's prefill type is a discriminated union by `selection`; the
@@ -191,7 +195,7 @@ export const setModel = sdk.Action.withInput(
         selection: selection.selection as 'qwen36-35b-a3b',
         value: {},
       },
-      env: saved.serveEnv ?? [],
+      env,
     }
   },
 
