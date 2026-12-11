@@ -1,43 +1,23 @@
 import { VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.35.0:0',
+  version: '0.35.0:1',
   releaseNotes: {
-    en_US: `Updates vLLM to **0.35.0**.
+    en_US: `Backing up to an existing target now deletes any model files left there by older backups. This does not remove models from vLLM. Use a different target for new backups if you need to keep those copies.
 
-- New models: Kimi K3.1 Pro, Tencent HY4 and HY4 Flash, Thinking Machines Inkling 2, NVIDIA Nemotron Shortcut, MiniCPM5, IBM Granite Docling and more.
-- Security fixes, including one that could expose one request's data to another during very large batches, and tighter limits on images, video and archives sent in requests.
-- Custom configurations: Mamba1 models (including Jamba and Falcon Mamba), DBRX, TeleChat2/3, TeleFLM and OpenPangu-VL no longer load. Remove --mamba-cache-mode, --log-config-file and --disable-cascade-attn, and the lm-format-enforcer structured-output backend. LoRA adapters for the embedding and output layers now need --lora-enable-vocab-modules.
+If you call Set Model via the CLI or API, send \`null\` for empty environment values.`,
+    es_ES: `Al hacer una copia de seguridad en un destino existente, ahora se eliminan los archivos de modelos que queden de copias anteriores. Esto no elimina los modelos de vLLM. Use otro destino para las nuevas copias si necesita conservar esos archivos.
 
-Full upstream changes: https://github.com/vllm-project/vllm/releases/tag/v0.35.0`,
-    es_ES: `Actualiza vLLM a **0.35.0**.
+Si llama a «Establecer modelo» mediante la CLI o la API, envíe \`null\` para los valores vacíos de las variables de entorno.`,
+    de_DE: `Beim Sichern auf ein bestehendes Sicherungsziel werden nun Modelldateien aus älteren Sicherungen gelöscht, die dort noch vorhanden sind. Die Modelle in vLLM bleiben erhalten. Verwenden Sie für neue Sicherungen ein anderes Ziel, wenn Sie diese Kopien behalten möchten.
 
-- Nuevos modelos: Kimi K3.1 Pro, Tencent HY4 y HY4 Flash, Thinking Machines Inkling 2, NVIDIA Nemotron Shortcut, MiniCPM5, IBM Granite Docling y más.
-- Correcciones de seguridad, entre ellas una que podía exponer los datos de una petición a otra en lotes muy grandes, y límites más estrictos para las imágenes, vídeos y archivos enviados en las peticiones.
-- Configuraciones personalizadas: los modelos Mamba1 (incluidos Jamba y Falcon Mamba), DBRX, TeleChat2/3, TeleFLM y OpenPangu-VL ya no cargan. Elimine --mamba-cache-mode, --log-config-file y --disable-cascade-attn, y el backend de salida estructurada lm-format-enforcer. Los adaptadores LoRA para las capas de embedding y de salida ahora requieren --lora-enable-vocab-modules.
+Beim Aufruf von „Modell festlegen“ über die CLI oder API muss für leere Umgebungsvariablen \`null\` übergeben werden.`,
+    pl_PL: `Utworzenie kopii zapasowej w istniejącej lokalizacji usuwa teraz pliki modeli pozostałe po wcześniejszych kopiach. Nie usuwa to modeli z usługi vLLM. Jeśli chcesz zachować te pliki, zapisuj nowe kopie zapasowe w innej lokalizacji.
 
-Cambios completos: https://github.com/vllm-project/vllm/releases/tag/v0.35.0`,
-    de_DE: `Aktualisiert vLLM auf **0.35.0**.
+Wywołując akcję „Ustaw model” przez CLI lub API, przekaż \`null\` dla pustych wartości zmiennych środowiskowych.`,
+    fr_FR: `Une sauvegarde vers une destination existante supprime désormais les fichiers de modèles restés dans d’anciennes sauvegardes. Les modèles dans vLLM ne sont pas supprimés. Utilisez une autre destination pour les nouvelles sauvegardes si vous devez conserver ces fichiers.
 
-- Neue Modelle: Kimi K3.1 Pro, Tencent HY4 und HY4 Flash, Thinking Machines Inkling 2, NVIDIA Nemotron Shortcut, MiniCPM5, IBM Granite Docling und weitere.
-- Sicherheitskorrekturen, darunter eine, durch die bei sehr großen Batches Daten einer Anfrage an eine andere gelangen konnten, sowie strengere Grenzen für Bilder, Videos und Archive in Anfragen.
-- Benutzerdefinierte Konfigurationen: Mamba1-Modelle (darunter Jamba und Falcon Mamba), DBRX, TeleChat2/3, TeleFLM und OpenPangu-VL laden nicht mehr. Entferne --mamba-cache-mode, --log-config-file und --disable-cascade-attn sowie das Structured-Output-Backend lm-format-enforcer. LoRA-Adapter für die Embedding- und Ausgabeschicht benötigen jetzt --lora-enable-vocab-modules.
-
-Alle Upstream-Änderungen: https://github.com/vllm-project/vllm/releases/tag/v0.35.0`,
-    pl_PL: `Aktualizuje vLLM do **0.35.0**.
-
-- Nowe modele: Kimi K3.1 Pro, Tencent HY4 i HY4 Flash, Thinking Machines Inkling 2, NVIDIA Nemotron Shortcut, MiniCPM5, IBM Granite Docling i inne.
-- Poprawki bezpieczeństwa, w tym jedna dotycząca błędu, przez który przy bardzo dużych partiach dane jednego żądania mogły trafić do innego, oraz ostrzejsze limity dla obrazów, wideo i archiwów przesyłanych w żądaniach.
-- Własne konfiguracje: modele Mamba1 (w tym Jamba i Falcon Mamba), DBRX, TeleChat2/3, TeleFLM i OpenPangu-VL nie są już ładowane. Usuń --mamba-cache-mode, --log-config-file i --disable-cascade-attn oraz backend ustrukturyzowanego wyjścia lm-format-enforcer. Adaptery LoRA dla warstwy embedding i warstwy wyjściowej wymagają teraz --lora-enable-vocab-modules.
-
-Pełna lista zmian upstream: https://github.com/vllm-project/vllm/releases/tag/v0.35.0`,
-    fr_FR: `Met à jour vLLM vers **0.35.0**.
-
-- Nouveaux modèles : Kimi K3.1 Pro, Tencent HY4 et HY4 Flash, Thinking Machines Inkling 2, NVIDIA Nemotron Shortcut, MiniCPM5, IBM Granite Docling et d'autres.
-- Correctifs de sécurité, dont un pour une faille qui pouvait exposer les données d'une requête à une autre lors de très grands lots, et des limites plus strictes sur les images, vidéos et archives envoyées dans les requêtes.
-- Configurations personnalisées : les modèles Mamba1 (dont Jamba et Falcon Mamba), DBRX, TeleChat2/3, TeleFLM et OpenPangu-VL ne se chargent plus. Retirez --mamba-cache-mode, --log-config-file et --disable-cascade-attn, ainsi que le backend de sortie structurée lm-format-enforcer. Les adaptateurs LoRA des couches d'embedding et de sortie nécessitent désormais --lora-enable-vocab-modules.
-
-Toutes les modifications en amont : https://github.com/vllm-project/vllm/releases/tag/v0.35.0`,
+Si vous appelez « Définir le modèle » via la CLI ou l’API, envoyez \`null\` pour les valeurs vides des variables d’environnement.`,
   },
   migrations: {
     up: async () => {},
