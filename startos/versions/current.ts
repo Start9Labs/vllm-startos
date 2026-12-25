@@ -1,23 +1,53 @@
 import { VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.35.0:1',
+  version: '0.36.0:0',
   releaseNotes: {
-    en_US: `Backing up to an existing target now deletes any model files left there by older backups. This does not remove models from vLLM. Use a different target for new backups if you need to keep those copies.
+    en_US: `Updates vLLM to **0.36.0**.
 
-If you call Set Model via the CLI or API, send \`null\` for empty environment values.`,
-    es_ES: `Al hacer una copia de seguridad en un destino existente, ahora se eliminan los archivos de modelos que queden de copias anteriores. Esto no elimina los modelos de vLLM. Use otro destino para las nuevas copias si necesita conservar esos archivos.
+- **New models** for Custom configurations: Qwen4 MoE, Molmo3, Cohere Transcribe 2.0 and Sirocco-ASR-v1, among others.
+- **Performance:** faster top-k and top-p sampling on NVIDIA GPUs, and faster image handling in Gemma 4.
+- **API errors:** a request with an unreachable media URL now returns HTTP 422, and an out-of-range top_k returns HTTP 400.
+- **H100 and H200:** with an FP8 KV cache, the first request that reuses a cached prompt can be slow while vLLM compiles a kernel.
+- **Custom configurations:** some options now stop vLLM from starting. Before updating, use Set Model to remove --linear-backend exllama, --video-pruning-rate on a text-only model, --enable-eplb combined with LoRA, and a positive --prefix-cache-retention-interval on Mamba and hybrid Mamba models.
 
-Si llama a «Establecer modelo» mediante la CLI o la API, envíe \`null\` para los valores vacíos de las variables de entorno.`,
-    de_DE: `Beim Sichern auf ein bestehendes Sicherungsziel werden nun Modelldateien aus älteren Sicherungen gelöscht, die dort noch vorhanden sind. Die Modelle in vLLM bleiben erhalten. Verwenden Sie für neue Sicherungen ein anderes Ziel, wenn Sie diese Kopien behalten möchten.
+[Full upstream release notes](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)`,
+    es_ES: `Actualiza vLLM a **0.36.0**.
 
-Beim Aufruf von „Modell festlegen“ über die CLI oder API muss für leere Umgebungsvariablen \`null\` übergeben werden.`,
-    pl_PL: `Utworzenie kopii zapasowej w istniejącej lokalizacji usuwa teraz pliki modeli pozostałe po wcześniejszych kopiach. Nie usuwa to modeli z usługi vLLM. Jeśli chcesz zachować te pliki, zapisuj nowe kopie zapasowe w innej lokalizacji.
+- **Nuevos modelos** para configuraciones personalizadas: Qwen4 MoE, Molmo3, Cohere Transcribe 2.0 y Sirocco-ASR-v1, entre otros.
+- **Rendimiento:** muestreo top-k y top-p más rápido en GPU NVIDIA y procesamiento de imágenes más rápido en Gemma 4.
+- **Errores de la API:** una solicitud con una URL multimedia inaccesible ahora devuelve HTTP 422, y un top_k fuera de rango devuelve HTTP 400.
+- **H100 y H200:** con una caché KV en FP8, la primera solicitud que reutiliza un prompt en caché puede ser lenta mientras vLLM compila un kernel.
+- **Configuraciones personalizadas:** algunas opciones ahora impiden que vLLM arranque. Antes de actualizar, use Set Model para quitar --linear-backend exllama, --video-pruning-rate en un modelo de solo texto, --enable-eplb combinado con LoRA y un valor positivo de --prefix-cache-retention-interval en modelos Mamba e híbridos con Mamba.
 
-Wywołując akcję „Ustaw model” przez CLI lub API, przekaż \`null\` dla pustych wartości zmiennych środowiskowych.`,
-    fr_FR: `Une sauvegarde vers une destination existante supprime désormais les fichiers de modèles restés dans d’anciennes sauvegardes. Les modèles dans vLLM ne sont pas supprimés. Utilisez une autre destination pour les nouvelles sauvegardes si vous devez conserver ces fichiers.
+[Notas completas de la versión](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)`,
+    de_DE: `Aktualisiert vLLM auf **0.36.0**.
 
-Si vous appelez « Définir le modèle » via la CLI ou l’API, envoyez \`null\` pour les valeurs vides des variables d’environnement.`,
+- **Neue Modelle** für benutzerdefinierte Konfigurationen: unter anderem Qwen4 MoE, Molmo3, Cohere Transcribe 2.0 und Sirocco-ASR-v1.
+- **Leistung:** schnelleres Top-k- und Top-p-Sampling auf NVIDIA-GPUs und schnellere Bildverarbeitung in Gemma 4.
+- **API-Fehler:** Eine Anfrage mit einer nicht erreichbaren Medien-URL liefert jetzt HTTP 422, ein top_k außerhalb des gültigen Bereichs HTTP 400.
+- **H100 und H200:** Mit einem FP8-KV-Cache kann die erste Anfrage, die einen zwischengespeicherten Prompt wiederverwendet, langsam sein, während vLLM einen Kernel kompiliert.
+- **Benutzerdefinierte Konfigurationen:** Einige Optionen verhindern jetzt den Start von vLLM. Entferne vor dem Update mit Set Model --linear-backend exllama, --video-pruning-rate bei einem reinen Textmodell, --enable-eplb in Kombination mit LoRA sowie einen positiven Wert für --prefix-cache-retention-interval bei Mamba- und hybriden Mamba-Modellen.
+
+[Vollständige Upstream-Versionshinweise](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)`,
+    pl_PL: `Aktualizuje vLLM do **0.36.0**.
+
+- **Nowe modele** dla własnych konfiguracji: między innymi Qwen4 MoE, Molmo3, Cohere Transcribe 2.0 i Sirocco-ASR-v1.
+- **Wydajność:** szybsze próbkowanie top-k i top-p na kartach NVIDIA oraz szybsze przetwarzanie obrazów w Gemma 4.
+- **Błędy API:** żądanie z nieosiągalnym adresem URL multimediów zwraca teraz HTTP 422, a top_k spoza zakresu zwraca HTTP 400.
+- **H100 i H200:** przy pamięci podręcznej KV w formacie FP8 pierwsze żądanie, które ponownie używa zapisanego promptu, może trwać dłużej, gdy vLLM kompiluje kernel.
+- **Własne konfiguracje:** niektóre opcje uniemożliwiają teraz uruchomienie vLLM. Przed aktualizacją usuń w Set Model: --linear-backend exllama, --video-pruning-rate w modelu wyłącznie tekstowym, --enable-eplb w połączeniu z LoRA oraz dodatnią wartość --prefix-cache-retention-interval w modelach Mamba i hybrydowych modelach Mamba.
+
+[Pełne informacje o wydaniu](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)`,
+    fr_FR: `Met à jour vLLM vers **0.36.0**.
+
+- **Nouveaux modèles** pour les configurations personnalisées : Qwen4 MoE, Molmo3, Cohere Transcribe 2.0 et Sirocco-ASR-v1, entre autres.
+- **Performances :** échantillonnage top-k et top-p plus rapide sur les GPU NVIDIA, et traitement des images plus rapide dans Gemma 4.
+- **Erreurs de l’API :** une requête contenant une URL de média inaccessible renvoie désormais HTTP 422, et un top_k hors limites renvoie HTTP 400.
+- **H100 et H200 :** avec un cache KV en FP8, la première requête qui réutilise un prompt en cache peut être lente pendant que vLLM compile un noyau.
+- **Configurations personnalisées :** certaines options empêchent désormais vLLM de démarrer. Avant la mise à jour, utilisez Set Model pour retirer --linear-backend exllama, --video-pruning-rate sur un modèle uniquement textuel, --enable-eplb combiné à LoRA et une valeur positive de --prefix-cache-retention-interval sur les modèles Mamba et hybrides Mamba.
+
+[Notes de version complètes](https://github.com/vllm-project/vllm/releases/tag/v0.36.0)`,
   },
   migrations: {
     up: async () => {},
